@@ -14,6 +14,10 @@
   const $ = (id) => document.getElementById(id);
   const el = {
     password: $('password'),
+    prefix: $('prefix'),
+    prefixView: $('prefix-view'),
+    randomView: $('random-view'),
+    totalLength: $('total-length'),
     copy: $('copy'),
     regenerate: $('regenerate'),
     lengthRange: $('length-range'),
@@ -89,7 +93,9 @@
   function showError(msg) {
     el.error.textContent = msg;
     el.error.hidden = false;
-    el.password.textContent = '';
+    el.prefixView.textContent = '';
+    el.randomView.textContent = '';
+    el.totalLength.hidden = true;
     el.copy.disabled = true;
     el.meterBar.style.width = '0';
     el.strengthText.textContent = '';
@@ -113,8 +119,27 @@
     el.copy.disabled = false;
     el.copy.textContent = 'コピー';
     const poolSize = groups.reduce((s, g) => s + g.length, 0);
-    el.password.textContent = generate(length, groups, requireEach);
+    el.randomView.textContent = generate(length, groups, requireEach);
+    renderPrefix();
     showStrength(length * Math.log2(poolSize));
+  }
+
+  // プレフィックスは表示とコピーにだけ使い、ランダム部分は作り直さない。
+  function renderPrefix() {
+    const prefix = el.prefix.value;
+    el.prefixView.textContent = prefix;
+    if (prefix && el.randomView.textContent) {
+      const total = [...prefix].length + [...el.randomView.textContent].length;
+      el.totalLength.textContent = `全体 ${total} 文字（プレフィックス ${[...prefix].length} 文字 + ランダム ${[...el.randomView.textContent].length} 文字）`;
+      el.totalLength.hidden = false;
+    } else {
+      el.totalLength.hidden = true;
+    }
+  }
+
+  function currentPassword() {
+    const random = el.randomView.textContent;
+    return random ? el.prefix.value + random : '';
   }
 
   function syncLength(source) {
@@ -134,9 +159,10 @@
     el[key].addEventListener('change', update);
   }
   el.regenerate.addEventListener('click', update);
+  el.prefix.addEventListener('input', renderPrefix);
 
   el.copy.addEventListener('click', async () => {
-    const text = el.password.textContent;
+    const text = currentPassword();
     if (!text) return;
     try {
       await navigator.clipboard.writeText(text);

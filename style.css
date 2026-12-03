@@ -70,6 +70,21 @@ section {
   user-select: all;
 }
 
+.prefix { color: var(--muted); }
+.total-length { margin: 6px 0 0; font-size: 0.85rem; color: var(--muted); }
+
+.text-input {
+  width: 100%;
+  font: inherit;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--text);
+}
+.hint { margin: 6px 0 0; font-size: 0.85rem; color: var(--muted); }
+
 .actions { display: flex; gap: 8px; margin-top: 12px; }
 
 button {
@@ -93,7 +108,6 @@ button.primary { background: var(--accent); border-color: var(--accent); color: 
 .meter-bar[data-level="strong"] { background: var(--strong); }
 
 .field { margin: 0 0 18px; border: 0; padding: 0; }
-.field:last-of-type { margin-bottom: 0; }
 .field > label, legend { display: block; font-weight: 600; margin-bottom: 8px; padding: 0; }
 
 .length-row { display: flex; align-items: center; gap: 12px; }
@@ -121,7 +135,8 @@ code {
   word-break: break-all;
 }
 
-.error { color: var(--error); margin: 12px 0 0; font-weight: 600; }
+.error { color: var(--error); margin: 0; font-weight: 600; }
+.settings > :last-child, .settings > :nth-last-child(2):has(+ [hidden]) { margin-bottom: 0; }
 
 .privacy ul { margin: 0; padding-left: 1.2em; }
 .privacy li { margin-bottom: 6px; }

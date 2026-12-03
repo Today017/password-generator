@@ -23,7 +23,8 @@
     </header>
 
     <section class="output" aria-label="生成結果">
-      <output id="password" class="password" aria-live="polite"></output>
+      <output id="password" class="password" aria-live="polite"><span id="prefix-view" class="prefix"></span><span id="random-view"></span></output>
+      <p id="total-length" class="total-length" hidden></p>
       <div class="actions">
         <button id="copy" type="button" class="primary">コピー</button>
         <button id="regenerate" type="button">再生成</button>
@@ -42,6 +43,13 @@
           <input id="length" type="number" min="4" max="128" value="20" inputmode="numeric">
           <span class="unit">文字</span>
         </div>
+      </div>
+
+      <div class="field">
+        <label for="prefix">プレフィックス（任意）</label>
+        <input id="prefix" type="text" class="text-input" placeholder="例: myapp-"
+               autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="64">
+        <p class="hint">入力すると、ランダム部分の前に付けて表示・コピーします。強度の表示はランダム部分だけで計算します。プレフィックスもどこにも保存しません。</p>
       </div>
 
       <fieldset class="field">
