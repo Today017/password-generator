@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--
+    通信を一切させないための Content Security Policy。
+    connect-src 'none' により fetch / XHR / WebSocket / sendBeacon などの送信はブラウザが拒否する。
+    外部のスクリプト・画像・フォントも読み込まない。
+  -->
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>パスワード生成</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:,">
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>パスワード生成</h1>
+      <p class="lead">ブラウザの中だけで、暗号学的に安全な乱数からパスワードを作ります。</p>
+    </header>
+
+    <section class="output" aria-label="生成結果">
+      <output id="password" class="password" aria-live="polite"></output>
+      <div class="actions">
+        <button id="copy" type="button" class="primary">コピー</button>
+        <button id="regenerate" type="button">再生成</button>
+      </div>
+      <div class="strength">
+        <div class="meter"><div id="meter-bar" class="meter-bar"></div></div>
+        <span id="strength-text"></span>
+      </div>
+    </section>
+
+    <section class="settings" aria-label="設定">
+      <div class="field">
+        <label for="length">長さ</label>
+        <div class="length-row">
+          <input id="length-range" type="range" min="4" max="128" value="20" aria-label="長さ（スライダー）">
+          <input id="length" type="number" min="4" max="128" value="20" inputmode="numeric">
+          <span class="unit">文字</span>
+        </div>
+      </div>
+
+      <fieldset class="field">
+        <legend>使う文字</legend>
+        <label class="check"><input type="checkbox" id="use-upper" checked> 英大文字 <code>A–Z</code></label>
+        <label class="check"><input type="checkbox" id="use-lower" checked> 英小文字 <code>a–z</code></label>
+        <label class="check"><input type="checkbox" id="use-digit" checked> 数字 <code>0–9</code></label>
+        <label class="check"><input type="checkbox" id="use-symbol" checked> 記号 <code id="symbol-preview"></code></label>
+      </fieldset>
+
+      <fieldset class="field">
+        <legend>オプション</legend>
+        <label class="check"><input type="checkbox" id="require-each" checked> 選んだ文字種をそれぞれ1文字以上含める</label>
+        <label class="check"><input type="checkbox" id="exclude-ambiguous"> 見間違えやすい文字を除く <code>0 O o 1 l I |</code></label>
+      </fieldset>
+
+      <p id="error" class="error" role="alert" hidden></p>
+    </section>
+
+    <section class="privacy">
+      <h2>サーバーに保存されない理由</h2>
+      <ul>
+        <li>パスワードはこのページの JavaScript が、ブラウザ標準の <code>crypto.getRandomValues()</code>（暗号学的に安全な乱数）で手元の端末上で作ります。</li>
+        <li>ページに <strong>Content Security Policy</strong> を設定し、<code>connect-src 'none'</code> で外部への通信（fetch・XHR・WebSocket・ビーコン）をブラウザ側で禁止しています。フォームの送信先もありません。</li>
+        <li>外部のスクリプト・解析ツール・フォント・広告は一切読み込みません。Cookie や localStorage にも保存しません。</li>
+        <li>ページを開いた後は機内モードやオフラインでも動きます。</li>
+        <li>ソースコードはすべて公開しています：<a href="https://github.com/Today017/password-generator" rel="noopener noreferrer">GitHub</a></li>
+      </ul>
+      <p class="note">ホスティング元の GitHub Pages には、通常の Web サイトと同じくページを開いた記録（アクセスログ）が残ることがありますが、生成したパスワードが送られることはありません。</p>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
